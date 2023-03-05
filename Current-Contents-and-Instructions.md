@@ -1,7 +1,8 @@
-# Current Contents and Instructions
+# Usage Instructions
 * GG_updateConvenientEffects 
 	- Find this macro inside the GG Macros folder, execute it to create/update the relevant Convenient Effects used by this module. Note that if you already have an effect by the same name, it will be overwritten by mine.
 
+# Contents
 ## Garhi's Grotto - Journals
 This compendium contains journal entries, specifically those linked to by the Character Paths and Awakened Weapons.
 ## Garhi's Grotto - Creatures
