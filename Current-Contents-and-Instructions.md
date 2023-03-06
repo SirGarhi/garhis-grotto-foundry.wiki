@@ -47,7 +47,7 @@ This compendium holds spells
 		- ***Note:*** There is no checking for whether the initial target is still alive or not when using Transfer Hex.
 	- Applies a damage bonus macro that will automatically roll and add hex damage to any attack roll made against the cursed target.
 ### 2nd Level
-* **Aid** - Applies an effect which increases maximum hitpoints and then heals for the same amount.
+* **Aid** - Applies an effect which increases maximum hit points and then heals for the same amount.
 * ***Spiritual Weapon*** - Does several things to automate this spell.
 	- ***Note:*** Manual tweaking possible. The image path for the actor portrait and the token art are defined at the top of the Item Macro for the spell.
 	- Creates an actor based on the Spiritual Weapon blueprint, with an altered name based on the caster.
@@ -57,8 +57,10 @@ This compendium holds spells
 ### 3rd Level
 * **Aura of Vitality** - Does two things to automate this spell.
 	- Adds an effect to the caster as a duration tracker.
-	- Adds a new innate spell, "Aura of Vitality Pulse" to the character sheet with 10 charges. When the effect expires, this spell is removed.
-
+	- Adds a new innate spell, "Aura of Vitality Pulse" to the caster's character sheet with 10 charges. When the effect expires, this spell is removed.
+* **Spirit Guardians** - Does two things to automate this spell
+	- Adds an aura effect to the caster that forces hostile creatures starting their turn inside to do a saving throw against radiant damage.
+	- Adds a new innate spell, "Spirit Guardians Pulse" to the caster's character sheet. This is meant to be manually rolled to cover the case of creatures moving in to the aura for the first time on a turn.
 ## Garhi's Grotto - Features
 Class Features, Racial Features, Feats, basically anything that isn't a Spell or an Inventory Item.
 ### Class Features
