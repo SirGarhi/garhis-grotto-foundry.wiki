@@ -48,7 +48,7 @@ This compendium holds spells
 	- Applies a damage bonus macro that will automatically roll and add hex damage to any attack roll made against the cursed target.
 ### 2nd Level
 * **Aid** - Applies an effect which increases maximum hit points and then heals for the same amount.
-* ***Spiritual Weapon*** - Does several things to automate this spell.
+* **Spiritual Weapon** - Does several things to automate this spell.
 	- ***Note:*** Manual tweaking possible. The image path for the actor portrait and the token art are defined at the top of the Item Macro for the spell.
 	- Creates an actor based on the Spiritual Weapon blueprint, with an altered name based on the caster.
 	- Summons that actor in to the world as a token where the user places it.
@@ -65,8 +65,8 @@ This compendium holds spells
 Class Features, Racial Features, Feats, basically anything that isn't a Spell or an Inventory Item.
 ### Class Features
 * **Bladesong** - Applies a buff granting increases to AC, Walk Speed, Concentration Saves, and Advantage on Acrobatics checks.
-* **Channel Divinity: Twilight Sanctuary** - Applies an aura effect that grants temporary hit points to allies ending their turn inside of it. If an ally is afflicted by a Charm of Fear affect, they are instead prompted for whether to end the effect or take the healing. Technically it should be the cleric making this decision but I don't see the value of making it function like that that when every table I've ever played at the Cleric would ask the player what they want.
-	- ***Note: Manually Editing Required*** - This item must be edited to point at the correct resource to consume for Channel Divinity.
+* **Channel Divinity: Twilight Sanctuary** - Applies an aura effect that grants temporary hit points to allies ending their turn inside of it. If an ally is afflicted by the Convenient Effects Charm or Fear Conditions, they are instead prompted for whether to end the effect or take the healing. Technically it should be the cleric making this decision but I don't see the value of making it function like that that when every table I've ever played at the Cleric would just ask the player what they want.
+	- ***Note: Manual Editing Required*** - This item must be edited to point at the correct resource to consume for Channel Divinity.
 * **Emboldening Bond** - Prompts the caster to select targets within range, then applies the *Emboldening Bond* Convenient Effect to them.
 * **Evasion** - Flags the user as a SuperSaver for Dexterity Saving Throws.
 * **Fighting Spirit** - Grants advantage to all attacks made before the end of the turn on which it's used. Also applies a scaling value of temporary hit points.
@@ -81,28 +81,31 @@ Class Features, Racial Features, Feats, basically anything that isn't a Spell or
 	- Grants advantage on all strength based attack rolls until the end of the turn.
 	- Grants advantage on all *incoming* attack rolls until the start of your next turn.
 * **Sneak Attack** - Determines if an attack is valid to apply Sneak Attack damage to, and then prompts the user whether to use it or not. By enabling the second effect (Sneak Attack (Auto)), the user isn't prompted and instead Sneak Attack is applied on the first valid attack made during the turn.
-	- ***Note:*** - Manual tweaking possible. By setting a weapon's Activation Condition field to "Always Sneak", the Sneak Attack feature will always allow sneak attack damage if the attack doesn't have disadvantage. It will still only apply once per turn.
+	- ***Note:*** - Manual tweaking possible. By setting a weapon's Activation Condition field to "Always Sneak", the Sneak Attack feature will always allow sneak attack damage for attacks made with that weapon if the attack doesn't have disadvantage. It will still only apply once per turn.
 	- ***Note:*** - If the user has no intention of ever using the Auto sneak feature. I recommend deleting that effect from the feature entirely to save processing overhead. Similarly, if the user intends to always use the auto feature, I recommend combining the two effects in to one for the same reason.
 * **Steady Aim** - Applies two effects
 	- Grants advantage to the next attack roll made before the end of the turn.
-	- Sets all speeds to 0 until the end of the turn.### Feats
+	- Sets all speeds to 0 until the end of the turn.
+### Feats
 * **Crossbow Expert/Gunner** - Applies a passive effect that causes the user to ignore disadvantage on ranged attacks imposed by creatures within 5 feet.
-	- ***Note:*** - If you don't use the midi setting to impose disadvantage based on nearby creatures, this effect is entirely unnecessary and I recommend deleting it from the feature to save processing overhead.
+	- ***Note:*** If you don't use the midi setting to impose disadvantage based on nearby creatures, this effect is entirely unnecessary and I recommend deleting it from the feature to save processing overhead.
 * **Great Weapon Master** - Applies an effect granting a -5 Penalty to Attack and a +10 Bonus to Damage to the next melee attack made. 
 	- ***Note:*** The user will need to activate this before each attack they want to apply it to, it's not a toggle.
-	- ***Note:*** - This feature doesn't do any validation as to whether the attack you are making is with a heavy two-handed weapon. It will apply to the first item rolled with the "Melee Weapon Attack" action type.
+	- ***Note:*** This feature doesn't do any validation as to whether the attack you are making is with a heavy two-handed weapon. It will apply to the first item rolled with the "Melee Weapon Attack" action type.
 * **Piercer** - Automatically rolls an additional damage die of Piercing damage on a critical hit. Also prompts the user to re-roll their lowest die of Piercing damage once per turn.
-	- ***Note*** Manual tweaking possible. By default, the prompt shows all dice that rolled less than their maximum. This is easily tweaked by editing the ItemMacro and changing the damageLossThreshold. This threshold is a percentage, so a setting of 0.5 will only prompt for dice that rolled below 50% of their potential.
+	- ***Note*** In order to be properly picked up by the code, any dice that aren't part of a damage expression with an explicit type, such as active effects that grant additional damage dice, *MUST* have an in-line damage type of 'piercing' or 'Piercing'; +2d6[Piercing] would get picked up and those two dice would be eligible for rerolling but just +2d6 would not.
+	- ***Note*** Manual tweaking possible. By default, the prompt shows all dice that rolled less than 90% of their maximum. This is easily tweaked by editing the ItemMacro and changing the damageLossThreshold. This threshold is a percentage, so a setting of 0.5 would prompt for any d6 that rolled a 3 or lower, or a d12 that rolled a 6 or lower.
 * **Sharpshooter** - Similar to Great Weapon Master, but also has a passive effect that ignores the disadvantage from utilizing long range and the ac bonus granted by cover as calculated by the Levels module.
-	- ***Note*** - If you don't use the Midi features impose disadvantage based on range or the Levels module to calculate and apply cover then the passive effect is entirely pointless and I recommend deleting it from the feature entirely to save processing overhead.
+	- ***Note*** - If you don't use at least one of the Midi feature that imposes disadvantage based on range or the Levels module to calculate and apply cover then the passive effect is entirely pointless and I recommend deleting it from the feature entirely to save processing overhead.
 * **Spell Sniper** - Applies a passive effect that ignores the cover bonuses calculated by the Levels module.
-	- ***Note*** - If you don't use the Midi features and Levels module to calculate and apply cover I recommend deleting the effect from the feature to save processing overhead.
-* **War Caster** - Grants advantage on concentration checks.
+	- ***Note*** - Just like with Sharpshooter, if you don't use these features I recommend deleting this effect.
+* **War Caster** - Grants advantage on concentration checks rolled by Midi's concentration automation.
 
 ### Other Features
 
 ### Racial Features
-* **Astral Trance** - Prompts the user to select 1 weapon/tool proficiency and 1 skill they don't already have, then applies an effect granting those proficiencies. By default, this effect will persist until the user uses this ability again. There is an option in the module settings to force this effect to fall off on a long rest.
+* **Astral Trance** - Prompts the user to select 1 weapon/tool proficiency and 1 skill they don't already have, then applies an effect granting those proficiencies. By default, this effect will persist until the user uses this ability again. There is an option in the module settings to instead give this effect a special expiration of 'On Long Rest'. Changing this option won't change any effects that are already active.
 * **Blessing of the Raven Queen** - Teleports the user using Automated Animations, then applies a Resistance to all damage effect until the start of the user's next turn.
+	* ***Note:*** This feature doesn't verify that the character is level 3 or higher before applying the resistance effect.
 * **Starlight Step** - Teleports the user using Automated Animations.
 * **Trance** - As per Astral Trance, but prompts for 2 Weapon/Tool proficiencies.
