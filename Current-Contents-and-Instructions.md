@@ -20,11 +20,13 @@ These actors are all flagged Invulnerable to Damage and Conditions
 This compendium holds inventory items: Weapons, Equipment, Loot, etc.
 * **Boots of Elvenkind** - Grants advantage on stealth skill checks. Technically in 5e these are only supposed to apply to checks to *move silently* and not checks to *hide* (the cloak is for those), but I've yet to run across a DM that actually wants to make and track that distinction.
 * **Cloak of Displacement** - Applies the *Displacement* Convenient Effect to the wearer at the start of each turn in combat.
+* **Elemental Essence Shard (Fire)** – On use applies an effect to the target that deals 2d10 fire damage at the start of its next turn.
 * **Gloves of Thievery** - Applies a +5 bonus to the Sleight of Hand skill. *Note:* You will need to apply the bonus to the thieves tool item manually, as there's no way for specific tools to be granted bonuses by active effects.
 * **Iron Bands of Bilarro** - Ranged attack roll the apply the Restrained condition.
 * **Periapt of Proof against Poison** - Grants Immunity to Poison Damage and the Poisoned condition.
 * **Potent Poison** - Crafted by the Tasha's Poisoner feat. Con save vs. Flat DC 14 for 2d8 Poison Damage and the Poisoned condition for 1 round.
-* **Sentinel Shield +1** - Provides a +3 total AC bonus and grants Advantage to both Initiative and Percepption checks.
+* **Sentinel Shield +1** - Provides a +3 total AC bonus and grants Advantage to both Initiative and Perception checks.
+* **Shadowfell Shard** - When used prompts the user to select an ability score, then applies an effect to the target imposing disadvantage on both ability checks and saving throws of the chosen ability until the end of the user's next turn.
 * **Stone of Good Luck** - Grants a +1 bonus to all ability checks and saving throws.
 
 ## Garhi's Grotto - Spells
